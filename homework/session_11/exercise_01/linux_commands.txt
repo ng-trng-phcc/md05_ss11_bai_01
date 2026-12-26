@@ -139,11 +139,32 @@ grim -g '<kitty-window-geometry>' homework/session_11/exercise_01/NN_*.png
 sha256sum homework/session_11/exercise_01/*.png
 
 # ---------------------------------------------------------------------------
-# 12. Resource cleanup (executed after GitHub submission)
+# 12. GitHub submission & Release
 # ---------------------------------------------------------------------------
-# docker compose -p rikkei-ss11-bai01 down
-# (Preserves the built assignment-specific image rikkei-ss11-bai01-frontend:latest
-#  and all unrelated Docker resources.)
+git init -b main
+git config user.name 'ng.trgg.phcc'
+git config user.email 'phuockt04062005@gmail.com'
+git add -A
+git commit -m '26-12-26 | md05_ss11_bài_01'
+gh repo create ng-trng-phcc/md05_ss11_bai_01 --public --description 'Rikkei DevOps M05 SS11 Bài 01 — Nginx Reverse Proxy HTTP 80 to localhost:3000'
+git remote add origin git@github.com:ng-trng-phcc/md05_ss11_bai_01.git
+git push -u origin main
+gh repo view ng-trng-phcc/md05_ss11_bai_01 --json nameWithOwner,visibility,url
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+curl -sS -o /dev/null -w 'PUBLIC_READABLE_HTTP=%{http_code}\n' https://github.com/ng-trng-phcc/md05_ss11_bai_01
+gh release create ss11-bai-01 --title 'Session 11 - Exercise 01 - Nginx Reverse Proxy' --notes '<release notes>' <10 PNGs> homework/session_11/exercise_01/linux_commands.txt nginx/default.conf docker-compose.yml docs/research-notes.md docs/reverse-proxy-report.md docs/verification-results.md
+gh release view ss11-bai-01 --repo ng-trng-phcc/md05_ss11_bai_01 --json tagName,name,assets
+
+# ---------------------------------------------------------------------------
+# 13. Resource cleanup (executed after GitHub submission)
+# ---------------------------------------------------------------------------
+docker compose -p rikkei-ss11-bai01 down
+docker ps -a
+docker images
+ss -ltnp
+# Preserves the built assignment-specific image rikkei-ss11-bai01-frontend:latest
+# and all unrelated Docker resources.)
 
 # ---------------------------------------------------------------------------
 # ILLUSTRATIVE — Native Ubuntu VPS reproduction commands (NOT executed here)
