@@ -1,0 +1,20 @@
+# Isolated laboratory environment for md05_ss11_bai_01
+# Nginx listens on internal port 80 and forwards to localhost:3000 inside a
+# shared network namespace (network_mode: "service:nginx").
+# The loopback-only host port mapping is for browser-based laboratory access.
+services:
+  nginx:
+    image: nginx:1.30.9-alpine
+    container_name: rikkei-ss11-bai01-nginx
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:${PROXY_HOST_PORT:-18080}:80"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: rikkei-ss11-bai01-frontend
+    network_mode: "service:nginx"
+    depends_on:
+      - nginx
